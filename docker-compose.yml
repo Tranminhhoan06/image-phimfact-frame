@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  image-processor:
+    build: .
+    container_name: image-processor-api
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount volumes để dữ liệu persist và dễ truy cập
+      - ./input-img:/app/input-img
+      - ./output-img:/app/output-img
+      - ./config.json:/app/config.json
+      - ./images:/app/images
+      - ./fonts:/app/fonts
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

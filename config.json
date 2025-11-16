@@ -1,0 +1,7 @@
+{
+  "frame_image": "images/phimfact-frame.png",
+  "font_path": "fonts/OpenSans-Bold.ttf",
+  "line_spacing": 0.4,
+  "text_to_add": "Đây là text thường và đây là \"text màu đỏ\" tiếp tục text thường",
+  "webhook_url": "https://your-n8n-instance.com/webhook/image-processed"
+}
